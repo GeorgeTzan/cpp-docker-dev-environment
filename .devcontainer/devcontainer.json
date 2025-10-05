@@ -1,0 +1,38 @@
+{
+  "name": "C++23 Development Environment",
+  "image": "cpp-dev-environment",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  },
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind"
+  ],
+  "workspaceFolder": "/workspace",
+  "settings": {
+    "C_Cpp.default.cppStandard": "c++23",
+    "C_Cpp.default.compilerPath": "/usr/bin/g++"
+  },
+  "build": {
+    "args": {
+      "USERNAME": "myuser",
+      "USER_UID": "${localEnv:UID}",
+      "USER_GID": "${localEnv:GID}"
+    }
+  },
+  "remoteUser": "myuser",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": "false",
+      "installOhMyZsh": "false",
+      "username": "myuser", // CRITICAL: This needs to be your custom user
+      "uid": "auto",       // Automatically map host user's UID to 'myuser'
+      "gid": "auto",       // Automatically map host user's GID to 'myuser'
+      "upgradePackages": true
+    }
+  }
+}
