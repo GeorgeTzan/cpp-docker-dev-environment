@@ -1,38 +1,46 @@
 {
   "name": "C++23 Development Environment",
-  "image": "cpp-dev-environment",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "args": {
+      "USERNAME": "vscode",
+      "USER_UID": "1000",
+      "USER_GID": "1000"
+    }
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "HOST_UID": "${localEnv:UID}",
+    "HOST_GID": "${localEnv:GID}"
+  },
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ],
+  "workspaceFolder": "/workspace",
   "customizations": {
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools",
         "ms-vscode.cmake-tools"
-      ]
+      ],
+      "settings": {
+        "C_Cpp.default.cppStandard": "c++23",
+        "C_Cpp.default.compilerPath": "/usr/bin/g++"
+      }
     }
   },
-  "mounts": [
-    "source=${localWorkspaceFolder},target=/workspace,type=bind"
-  ],
-  "workspaceFolder": "/workspace",
-  "settings": {
-    "C_Cpp.default.cppStandard": "c++23",
-    "C_Cpp.default.compilerPath": "/usr/bin/g++"
-  },
-  "build": {
-    "args": {
-      "USERNAME": "myuser",
-      "USER_UID": "${localEnv:UID}",
-      "USER_GID": "${localEnv:GID}"
-    }
-  },
-  "remoteUser": "myuser",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
-      "installZsh": "false",
-      "installOhMyZsh": "false",
-      "username": "myuser", // CRITICAL: This needs to be your custom user
-      "uid": "auto",       // Automatically map host user's UID to 'myuser'
-      "gid": "auto",       // Automatically map host user's GID to 'myuser'
-      "upgradePackages": true
+      "installZsh": false,
+      "installOhMyZsh": false,
+      "upgradePackages": true,
+      "username": "vscode",
+      "uid": "automatic",
+      "gid": "automatic"
     }
+  },
+  "postCreateCommand": "sudo chcon -Rt svirt_sandbox_file_t /workspace && sudo chown -R vscode:vscode /workspace && sudo restorecon -Rv /workspace || true",
+  "remoteEnv": {
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
   }
 }
