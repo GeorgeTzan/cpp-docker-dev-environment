@@ -9,15 +9,25 @@
 ## Setup
 
 1. Κλωνοποιήστε το repository:
-    git clone https://github.com/GeorgeTzan/cpp-docker-dev-environment
+
+   ```bash
+   git clone https://github.com/GeorgeTzan/cpp-docker-dev-environment
+   ```
 
 2. Δημιουργήστε το image:
-    docker build -t cpp-dev-environment .
+
+   ```bash
+   docker build -t cpp-dev-environment .
+   ```
 
 3. Τρέξτε το container:
-    docker run -it --rm -v "$PWD":/workspace cpp-dev-environment
-    
-    Ή με VS Code Dev Containers:
-        1. Άνοιγμα φακέλου στο VS Code
-        2. Command Palette → "Dev Containers: Reopen in Container"
-        3. Αυτόματη χρήση του .devcontainer/devcontainer.json
+
+   ```bash
+   docker run -it --rm -v "$PWD":/workspace cpp-dev-environment
+   ```
+   
+   Ή με VS Code Dev Containers:
+
+   1. Άνοιγμα φακέλου στο VS Code
+   2. Command Palette → "Dev Containers: Reopen in Container"
+   3. Αυτόματη χρήση του .devcontainer/devcontainer.json
